@@ -1,4 +1,4 @@
-﻿using AutoMapper;
+using AutoMapper;
 using ASI.Basecode.Data.Models;
 using ASI.Basecode.Services.ServiceModels;
 using Microsoft.Extensions.DependencyInjection;
@@ -26,6 +26,7 @@ namespace ASI.Basecode.WebApp
             public AutoMapperProfileConfiguration()
             {
                 CreateMap<UserViewModel, User>();
+                CreateMap<BookModel, Book>().ReverseMap();
             }
         }
     }

@@ -1,10 +1,8 @@
-﻿using ASI.Basecode.Data.Interfaces;
+using ASI.Basecode.Data.Interfaces;
 using ASI.Basecode.Data.Models;
-using System;
+using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ASI.Basecode.Data.Repositories
 {
@@ -22,9 +20,32 @@ namespace ASI.Basecode.Data.Repositories
             return _dbContext.Books.ToList();
         }
 
+        public Book GetBook(int id)
+        {
+            return _dbContext.Books.FirstOrDefault(book => book.Id == id);
+        }
+
         public void AddBook(Book book)
         {
             _dbContext.Books.Add(book);
+            _dbContext.SaveChanges();
+        }
+
+        public void UpdateBook(Book book)
+        {
+            _dbContext.Books.Update(book);
+            _dbContext.SaveChanges();
+        }
+
+        public void DeleteBook(int id)
+        {
+            var book = _dbContext.Books.Find(id);
+            if (book == null)
+            {
+                return;
+            }
+
+            _dbContext.Books.Remove(book);
             _dbContext.SaveChanges();
         }
     }

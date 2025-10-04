@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data.Models;
+using ASI.Basecode.Data.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +11,12 @@ namespace ASI.Basecode.Data.Interfaces
     {
         List<Book> ViewBooks();
 
+        Book GetBook(int id);
+
         void AddBook(Book book);
+
+        void UpdateBook(Book book);
+
+        void DeleteBook(int id);
     }
 }

@@ -1,4 +1,4 @@
-﻿using ASI.Basecode.Data.Models;
+using ASI.Basecode.Services.ServiceModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,8 +9,14 @@ namespace ASI.Basecode.Services.Interfaces
 {
     public interface IBookService
     {
-        List<Book> ViewBooks();
+        List<BookModel> ViewBooks();
 
-        void AddBook(Book book);
+        BookModel GetBook(int id);
+
+        void AddBook(BookModel book);
+
+        void UpdateBook(BookModel book);
+
+        void DeleteBook(int id);
     }
 }
